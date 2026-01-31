@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Partnership • Dashboard</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-inline">
+        <div class="logo">₦</div>
+        <div>
+          <div class="title">Partnership Portal</div>
+          <div class="subtitle muted" id="userLabel">Loading…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a class="nav-link active" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" href="./contributions.html">Contributions</a>
+        <a class="nav-link" href="./assets.html">Assets</a>
+        <a class="nav-link" href="./ownership.html">Ownership</a>
+        <a class="nav-link hidden" id="adminNavLink" href="./admin.html">Admin</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="changePwBtn" class="btn btn-secondary" type="button">Change Password</button>
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Dashboard</h1>
+      <p class="muted">Realtime stats and ownership overview.</p>
+    </section>
+
+    <section class="grid stats-grid" aria-label="Key stats">
+      <article class="card stat">
+        <div class="stat-label muted">My Total Contributed</div>
+        <div class="stat-value" id="myTotalContributed">—</div>
+        <div class="stat-foot muted">All-time</div>
+      </article>
+
+      <article class="card stat">
+        <div class="stat-label muted">My Current Ownership</div>
+        <div class="stat-value" id="myOwnership">—</div>
+        <div class="stat-foot muted">Dynamic (based on contributions)</div>
+      </article>
+
+      <article class="card stat">
+        <div class="stat-label muted">My Returns Received</div>
+        <div class="stat-value" id="myReturns">—</div>
+        <div class="stat-foot muted">Paid distributions (all-time)</div>
+      </article>
+
+      <article class="card stat">
+        <div class="stat-label muted">Last Contribution Date</div>
+        <div class="stat-value" id="lastContributionDate">—</div>
+        <div class="stat-foot muted">Most recent record</div>
+      </article>
+    </section>
+
+    <section class="grid charts-grid">
+      <article class="card">
+        <header class="card-head">
+          <h2>Ownership Distribution</h2>
+          <p class="muted">Current % by partner.</p>
+        </header>
+        <div class="chart-wrap">
+          <canvas id="ownershipPie" height="220"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>My Monthly Contributions</h2>
+          <p class="muted">Trend over time (by month).</p>
+        </header>
+        <div class="chart-wrap">
+          <canvas id="myMonthlyLine" height="220"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="card mt">
+      <header class="card-head">
+        <h2>Realtime</h2>
+        <p class="muted">When someone adds a contribution, charts refresh automatically. Postgres does the talking.</p>
+      </header>
+      <div class="row">
+        <div class="pill" id="rtStatus">Connecting…</div>
+        <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh now</button>
+      </div>
+    </section>
+  </main>
+
+  
+  <!-- Change Password Modal -->
+  <div class="modal-backdrop hidden" id="pwModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+      <header class="modal-head">
+        <h2 id="pwModalTitle">Change Password</h2>
+        <button class="icon-btn" id="pwCloseBtn" type="button" aria-label="Close">✕</button>
+      </header>
+
+      <form id="pwForm" class="form" novalidate>
+        <label class="field">
+          <span>New Password</span>
+          <input id="pwNew" type="password" minlength="8" placeholder="At least 8 characters" required />
+        </label>
+
+        <label class="field">
+          <span>Confirm New Password</span>
+          <input id="pwConfirm" type="password" minlength="8" placeholder="Repeat new password" required />
+        </label>
+
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Update Password</button>
+          <button class="btn btn-secondary" id="pwCancelBtn" type="button">Cancel</button>
+        </div>
+
+        <div id="pwError" class="form-error" role="alert" hidden></div>
+
+        <p class="muted small">
+          Tip: choose a strong password. Your account appreciates the effort.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

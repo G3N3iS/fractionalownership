@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Partnership • Contributions</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-inline">
+        <div class="logo">₦</div>
+        <div>
+          <div class="title">Partnership Portal</div>
+          <div class="subtitle muted" id="userLabel">Loading…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a class="nav-link" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="./contributions.html">Contributions</a>
+        <a class="nav-link" href="./assets.html">Assets</a>
+        <a class="nav-link" href="./ownership.html">Ownership</a>
+        <a class="nav-link hidden" id="adminNavLink" href="./admin.html">Admin</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>My Contributions</h1>
+      <p class="muted">Record contributions and view your history. (We’re allergic to missing money.)</p>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <header class="card-head">
+          <h2>Add Contribution</h2>
+          <p class="muted">month_key and month_label are derived automatically from date.</p>
+        </header>
+
+        <form id="contribForm" class="form" novalidate>
+          <label class="field">
+            <span>Amount (₦)</span>
+            <input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="50000" required />
+          </label>
+
+          <label class="field">
+            <span>Date</span>
+            <input id="date" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Payment Method</span>
+            <input id="paymentMethod" type="text" placeholder="Bank Transfer / Cash / POS" />
+          </label>
+
+          <label class="field">
+            <span>Reference Number</span>
+            <input id="referenceNumber" type="text" placeholder="TRX-123456" />
+          </label>
+
+          <label class="field">
+            <span>Notes</span>
+            <textarea id="notes" rows="3" placeholder="Optional note…"></textarea>
+          </label>
+
+          <div class="row">
+            <button id="saveBtn" class="btn btn-primary" type="submit">Save</button>
+            <button id="resetBtn" class="btn btn-secondary" type="button">Reset</button>
+          </div>
+
+          <div id="formError" class="form-error" role="alert" hidden></div>
+        </form>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>Filters & Export</h2>
+          <p class="muted">Filter your table and export CSV.</p>
+        </header>
+
+        <div class="form">
+          <label class="field">
+            <span>Search by Reference</span>
+            <input id="refSearch" type="search" placeholder="Type reference…" />
+          </label>
+
+          <label class="field">
+            <span>Month (YYYY-MM)</span>
+            <input id="monthFilter" type="month" />
+          </label>
+
+          <div class="row">
+            <button id="clearFiltersBtn" class="btn btn-secondary" type="button">Clear</button>
+            <button id="exportBtn" class="btn btn-ghost" type="button">Export CSV</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div class="pill">Records: <strong id="rowCount">0</strong></div>
+            <div class="pill">Total (filtered): <strong id="filteredTotal">—</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card mt">
+      <header class="card-head">
+        <h2>Contribution History</h2>
+        <p class="muted">Only your contributions are visible here (RLS enforced).</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="table" id="contribTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Month</th>
+              <th class="right">Amount</th>
+              <th>Method</th>
+              <th>Reference</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="contribTbody">
+            <tr><td colspan="6" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./js/contributions.js"></script>
+</body>
+</html>

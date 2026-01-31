@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Partnership • Admin</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-inline">
+        <div class="logo">₦</div>
+        <div>
+          <div class="title">Partnership Portal</div>
+          <div class="subtitle muted" id="userLabel">Loading…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a class="nav-link" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" href="./contributions.html">Contributions</a>
+        <a class="nav-link" href="./assets.html">Assets</a>
+        <a class="nav-link" href="./ownership.html">Ownership</a>
+        <a class="nav-link hidden" id="adminNavLink" href="./admin.html">Admin</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Admin</h1>
+      <p class="muted">Create partner profiles, record revenue, and generate distributions. If you’re not admin, you’ll be politely escorted out.</p>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <header class="card-head">
+          <h2>Create Partner Profile</h2>
+          <p class="muted">
+            Limitation: the browser (anon key) cannot list Auth users.
+            So you paste the user's <strong>Auth UID</strong> from Supabase → Authentication → Users.
+          </p>
+        </header>
+
+        <form id="partnerForm" class="form" novalidate>
+          <label class="field">
+            <span>Auth UID (uuid)</span>
+            <input id="pUid" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="pEmail" type="email" placeholder="partner@example.com" required />
+          </label>
+          <label class="field">
+            <span>Full Name</span>
+            <input id="pName" type="text" placeholder="Partner Name" required />
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="pRole">
+              <option value="partner">partner</option>
+              <option value="admin">admin</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Active?</span>
+            <select id="pActive">
+              <option value="true">true</option>
+              <option value="false">false</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Create / Update</button>
+            <button class="btn btn-secondary" id="refreshPartnersBtn" type="button">Refresh List</button>
+          </div>
+
+          <div id="partnerFormError" class="form-error" role="alert" hidden></div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="table-wrap">
+          <table class="table" style="min-width: 700px;">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Active</th>
+                <th>UID</th>
+              </tr>
+            </thead>
+            <tbody id="partnersTbody">
+              <tr><td colspan="5" class="muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>Record Revenue</h2>
+          <p class="muted">Revenue automatically splits into logistics + distributable (default 20% logistics).</p>
+        </header>
+
+        <form id="revenueForm" class="form" novalidate>
+          <label class="field">
+            <span>Asset</span>
+            <select id="rAsset"></select>
+          </label>
+
+          <label class="field">
+            <span>Revenue Amount (₦)</span>
+            <input id="rAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required />
+          </label>
+
+          <label class="field">
+            <span>Revenue Date</span>
+            <input id="rDate" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Logistics %</span>
+            <input id="rLogPct" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="20.00" />
+          </label>
+
+          <label class="field">
+            <span>Tenant Name (optional)</span>
+            <input id="rTenant" type="text" placeholder="Tenant/Source" />
+          </label>
+
+          <label class="field">
+            <span>Notes (optional)</span>
+            <textarea id="rNotes" rows="3"></textarea>
+          </label>
+
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Save Revenue</button>
+            <button class="btn btn-secondary" id="refreshRevenueBtn" type="button">Refresh Revenue</button>
+          </div>
+
+          <div id="revenueFormError" class="form-error" role="alert" hidden></div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="table-wrap">
+          <table class="table" style="min-width: 700px;">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Date</th>
+                <th class="right">Amount</th>
+                <th class="right">Logistics</th>
+                <th class="right">Distributable</th>
+              </tr>
+            </thead>
+            <tbody id="revenueTbody">
+              <tr><td colspan="5" class="muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="card mt">
+      <header class="card-head">
+        <h2>Auto-generate Distributions</h2>
+        <p class="muted">
+          Choose a month → we generate partner payouts for <strong>each revenue record</strong> in that month, based on current ownership.
+          We block duplicates automatically.
+        </p>
+      </header>
+
+      <div class="grid admin-split">
+        <div class="form">
+          <label class="field">
+            <span>Month (YYYY-MM)</span>
+            <input id="distMonth" type="month" required />
+          </label>
+
+          <label class="field">
+            <span>Distribution Date</span>
+            <input id="distDate" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Status</span>
+            <select id="distStatus">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <button class="btn btn-primary" id="previewDistBtn" type="button">Preview</button>
+            <button class="btn btn-secondary" id="generateDistBtn" type="button">Generate</button>
+          </div>
+
+          <div id="distError" class="form-error" role="alert" hidden></div>
+        </div>
+
+        <div>
+          <div class="pill">Revenue records in month: <strong id="distRevCount">0</strong></div>
+          <div class="pill">Total distributable (month): <strong id="distDistributable">—</strong></div>
+          <div class="pill">Total logistics (month): <strong id="distLogistics">—</strong></div>
+          <div class="divider"></div>
+
+          <div class="table-wrap">
+            <table class="table" style="min-width: 900px;">
+              <thead>
+                <tr>
+                  <th>Partner</th>
+                  <th class="right">Ownership %</th>
+                  <th class="right">Month Distributable Share</th>
+                </tr>
+              </thead>
+              <tbody id="distPreviewTbody">
+                <tr><td colspan="3" class="muted">Preview will appear here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

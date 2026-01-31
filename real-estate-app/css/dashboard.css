@@ -1,0 +1,13 @@
+.stat{
+  display: grid;
+  gap: 6px;
+}
+.stat-label{ font-size: 0.92rem; }
+.stat-value{
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.stat-foot{ font-size: 0.92rem; }
+
+/* Dashboard-specific tweaks */

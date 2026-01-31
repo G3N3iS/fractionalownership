@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Partnership • Assets</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-inline">
+        <div class="logo">₦</div>
+        <div>
+          <div class="title">Partnership Portal</div>
+          <div class="subtitle muted" id="userLabel">Loading…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a class="nav-link" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" href="./contributions.html">Contributions</a>
+        <a class="nav-link active" href="./assets.html">Assets</a>
+        <a class="nav-link" href="./ownership.html">Ownership</a>
+        <a class="nav-link hidden" id="adminNavLink" href="./admin.html">Admin</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="addAssetBtn" class="btn btn-primary hidden" type="button">Add Asset</button>
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Assets</h1>
+      <p class="muted">All partners can view assets. Only admins can add/edit.</p>
+    </section>
+
+    <section id="assetGrid" class="asset-grid">
+      <div class="muted">Loading…</div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <h2 id="modalTitle">Add Asset</h2>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+      </header>
+
+      <form id="assetForm" class="form" novalidate>
+        <input type="hidden" id="assetId" />
+        <input type="hidden" id="assetMode" value="create" />
+        <label class="field">
+          <span>Asset Name</span>
+          <input id="assetName" type="text" required />
+        </label>
+
+        <label class="field">
+          <span>Asset Type</span>
+          <input id="assetType" type="text" placeholder="Land / Building / Apartment / etc." required />
+        </label>
+
+        <label class="field">
+          <span>Location</span>
+          <input id="location" type="text" />
+        </label>
+
+        <label class="field">
+          <span>Purchase Price (₦)</span>
+          <input id="purchasePrice" type="number" inputmode="decimal" min="0.01" step="0.01" required />
+        </label>
+
+        <label class="field">
+          <span>Purchase Date</span>
+          <input id="purchaseDate" type="date" required />
+        </label>
+
+        <label class="field">
+          <span>Current Value (₦)</span>
+          <input id="currentValue" type="number" inputmode="decimal" min="0" step="0.01" />
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <input id="status" type="text" placeholder="Active" />
+        </label>
+
+        <label class="field">
+          <span>Image URL</span>
+          <input id="imageUrl" type="url" placeholder="https://…" />
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea id="description" rows="3"></textarea>
+        </label>
+
+        <div class="row">
+          <button id="saveAssetBtn" class="btn btn-primary" type="submit">Save Asset</button>
+          <button id="deleteAssetBtn" class="btn btn-danger hidden" type="button">Delete</button>
+          <button id="cancelAssetBtn" class="btn btn-secondary" type="button">Cancel</button>
+        </div>
+
+        <div id="assetFormError" class="form-error" role="alert" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./js/assets.js"></script>
+</body>
+</html>

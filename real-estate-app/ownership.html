@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Partnership • Ownership</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-inline">
+        <div class="logo">₦</div>
+        <div>
+          <div class="title">Partnership Portal</div>
+          <div class="subtitle muted" id="userLabel">Loading…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a class="nav-link" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" href="./contributions.html">Contributions</a>
+        <a class="nav-link" href="./assets.html">Assets</a>
+        <a class="nav-link active" href="./ownership.html">Ownership</a>
+        <a class="nav-link hidden" id="adminNavLink" href="./admin.html">Admin</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Ownership & Revenue</h1>
+      <p class="muted">Ownership is dynamic: based on cumulative contributions. Revenue split: 20% logistics, 80% distributable.</p>
+    </section>
+
+    <section class="card">
+      <header class="card-head">
+        <h2>Current Ownership</h2>
+        <p class="muted">Expected distributable share uses the latest month revenue.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="table" id="ownershipTable">
+          <thead>
+            <tr>
+              <th>Partner</th>
+              <th class="right">Total Contributed</th>
+              <th class="right">Ownership %</th>
+              <th class="right">Expected Share (Latest Month)</th>
+            </tr>
+          </thead>
+          <tbody id="ownershipTbody">
+            <tr><td colspan="4" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid two-col mt">
+      <article class="card">
+        <header class="card-head">
+          <h2>Revenue History</h2>
+          <p class="muted">Stacked: Logistics vs Distributable (by month).</p>
+        </header>
+        <div class="chart-wrap">
+          <canvas id="revenueStacked" height="240"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>This Month Calculator</h2>
+          <p class="muted">Pick a revenue record → see distributable → see your share.</p>
+        </header>
+
+        <div class="form">
+          <label class="field">
+            <span>Select Revenue Record</span>
+            <select id="revenueSelect"></select>
+          </label>
+
+          <div class="grid calc-grid">
+            <div class="pill">Distributable: <strong id="calcDistributable">—</strong></div>
+            <div class="pill">My Ownership: <strong id="calcOwnership">—</strong></div>
+            <div class="pill">My Share: <strong id="calcShare">—</strong></div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="muted small">
+            Preview based on your current ownership. Actual payouts depend on recorded distributions.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/ownership.js"></script>
+</body>
+</html>
